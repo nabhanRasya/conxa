@@ -130,8 +130,16 @@ function ParticleVisualization() {
 
 export function FeaturesSection() {
   const [isVisible, setIsVisible] = useState(false);
-  const [activeFeature, setActiveFeature] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  // Auto-cycle features every 4 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % features.length);
+    }, 4000);
+    return () => clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -144,6 +152,8 @@ export function FeaturesSection() {
     if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
+
+  const feature = features[activeIndex];
 
   return (
     <section
@@ -180,46 +190,59 @@ export function FeaturesSection() {
           </div>
         </div>
 
-        {/* Bento Grid Layout */}
-        <div className="grid lg:grid-cols-12 gap-4 lg:gap-6">
-          {/* Large feature card */}
-          <div 
-            className={`lg:col-span-12 relative bg-black border border-foreground/10 min-h-[500px] overflow-hidden group transition-all duration-700 flex ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
-            }`}
-            onMouseEnter={() => setActiveFeature(0)}
-          >
-            {/* Left: text content */}
-            <div className="relative flex-1 p-8 lg:p-12 bg-black">
-              <ParticleVisualization />
-              <div className="relative z-10">
-                <span className="font-mono text-sm text-muted-foreground">{features[0].number}</span>
+        {/* Feature Card - Single card with rotating content */}
+        <div className={`relative bg-black border border-foreground/10 min-h-[500px] overflow-hidden group transition-all duration-700 flex ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+        }`}>
+          {/* Left: text content - animates on change */}
+          <div className="relative flex-1 p-8 lg:p-12 bg-black">
+            <ParticleVisualization />
+            <div className="relative z-10">
+              <div
+                key={feature.number}
+                className="transition-all duration-700 ease-in-out"
+              >
+                <span className="font-mono text-sm text-muted-foreground">{feature.number}</span>
                 <h3 className="text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">
-                  {features[0].title}
+                  {feature.title}
                 </h3>
                 <p className="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">
-                  {features[0].description}
+                  {feature.description}
                 </p>
                 <div>
-                  <span className="text-5xl lg:text-6xl font-display">{features[0].stats.value}</span>
-                  <span className="block text-sm text-muted-foreground font-mono mt-2">{features[0].stats.label}</span>
+                  <span className="text-5xl lg:text-6xl font-display">{feature.stats.value}</span>
+                  <span className="block text-sm text-muted-foreground font-mono mt-2">{feature.stats.label}</span>
                 </div>
               </div>
             </div>
-
-            {/* Right: mirrored image, full height */}
-            <div className="hidden lg:block relative w-[42%] shrink-0 overflow-hidden">
-              <img
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2812%29-ng3RrNnsPMJ5CrtOjcPTmhHg01W11q.png"
-                alt=""
-                aria-hidden="true"
-                className="absolute inset-0 w-full h-full object-cover object-center"
-                style={{ transform: "scaleX(-1)" }}
-              />
-              {/* Fade left edge into black */}
-              <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent" />
-            </div>
           </div>
+
+          {/* Right: static image - never changes */}
+          <div className="hidden lg:block relative w-[42%] shrink-0 overflow-hidden">
+            <img
+              src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Upscaled%20Image%20%2812%29-ng3RrNnsPMJ5CrtOjcPTmhHg01W11q.png"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-center"
+              style={{ transform: "scaleX(-1)" }}
+            />
+            {/* Fade left edge into black */}
+            <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent" />
+          </div>
+        </div>
+
+        {/* Feature indicators */}
+        <div className="flex justify-center gap-3 mt-10">
+          {features.map((f, i) => (
+            <button
+              key={f.number}
+              onClick={() => setActiveIndex(i)}
+              className={`w-2 h-2 rounded-full transition-all duration-500 ${
+                i === activeIndex ? "bg-foreground w-6" : "bg-foreground/30 hover:bg-foreground/60"
+              }`}
+              aria-label={`Go to feature ${f.number}`}
+            />
+          ))}
         </div>
       </div>
     </section>
