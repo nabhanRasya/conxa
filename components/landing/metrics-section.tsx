@@ -328,10 +328,10 @@ export function MetricsSection() {
         <div className={`mt-16 pt-8 border-t border-foreground/10 flex flex-wrap items-center gap-x-12 gap-y-4 text-sm font-mono text-muted-foreground transition-all duration-1000 delay-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
-          <span>Slack Integration</span>
-          <span>WhatsApp Connected</span>
-          <span>AWS S3 Synced</span>
-          <span>15+ Channels Ready</span>
+          <span>WhatsApp Business Connected</span>
+<span>Microsoft Teams Integrated</span>
+<span>Slack Workspace Ready</span>
+<span>One AI. Every Channel.</span>
           <span className="text-foreground">+Real-time Sync</span>
         </div>
       </div>

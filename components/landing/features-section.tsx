@@ -13,7 +13,7 @@ const features = [
     number: "02",
     title: "Multi-Channel Ingestion",
     description: "Upload documents (PDF, DOCX, CSV) or sync from Google Drive, AWS S3, and websites. Automatic extraction and indexing with no manual processing required.",
-    stats: { value: "15+", label: "connectors ready" },
+    stats: { value: "18+", label: "connectors ready" },
   },
   {
     number: "03",

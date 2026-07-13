@@ -27,7 +27,7 @@ const plans = [
       "500,000 queries/month",
       "Priority support",
       "Advanced analytics",
-      "15+ integrations",
+      "18+ integrations",
       "Team workspaces",
       "Audit logs",
     ],

@@ -21,10 +21,28 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'COMPUTE - AI Agents for Distributed Computing',
-  description: 'Deploy autonomous AI agents on distributed infrastructure. Offload complex tasks to intelligent workers that run 24/7.',
-  generator: 'v0.app',
-}
+  title:
+    "CONXA | AI Customer Support Platform for Enterprise",
+  description:
+    "Transform your business knowledge into an intelligent AI assistant. Connect documents, automate customer support, and deliver accurate answers across WhatsApp, Slack, Microsoft Teams, web chat, and enterprise channels with Conxa.",
+  keywords: [
+    "CONXA",
+    "AI Customer Support",
+    "Omnichannel AI",
+    "Enterprise AI",
+    "AI Chatbot",
+    "RAG Platform",
+    "Knowledge Base",
+    "Retrieval-Augmented Generation",
+    "WhatsApp AI",
+    "Slack AI",
+    "Microsoft Teams AI",
+    "Customer Service Automation",
+    "Enterprise Chatbot",
+    "AI Knowledge Management",
+  ],
+  generator: "Next.js",
+};
 
 export default function RootLayout({
   children,

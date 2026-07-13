@@ -148,7 +148,7 @@ export function InfrastructureSection() {
                 <span className="text-2xl text-muted-foreground">regions</span>
               </div>
               <p className="text-muted-foreground max-w-md">
-                Compute nodes distributed globally for maximum redundancy and minimum latency.
+                CONXA nodes distributed globally for maximum redundancy and minimum latency.
               </p>
             </div>
           </div>
