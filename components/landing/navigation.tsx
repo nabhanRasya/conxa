@@ -46,7 +46,12 @@ export function Navigation() {
         >
           {/* Logo */}
           <a href="#" className="flex items-center gap-2 group">
-            <span className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl text-foreground" : "text-2xl text-white"}`}>CONXA</span>
+            <span className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl text-foreground" : "text-2xl text-white"}`}>
+              <a href="#" className="inline-flex items-center gap-0.5">
+                <span className="text-xl font-display text-white">CONXA</span>
+                <span className="text-xs text-white/64 -mt-1.5">©</span>
+              </a>
+            </span>
           </a>
 
           {/* Desktop Navigation */}

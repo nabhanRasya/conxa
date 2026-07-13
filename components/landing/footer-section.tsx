@@ -114,9 +114,9 @@ export function FooterSection() {
           <div className="grid grid-cols-2 md:grid-cols-6 gap-12 lg:gap-8">
             {/* Brand Column */}
             <div className="col-span-2">
-              <a href="#" className="inline-flex items-center gap-2 mb-6">
+              <a href="#" className="inline-flex items-center gap-0.5 mb-6">
                 <span className="text-2xl font-display text-white">CONXA</span>
-                <span className="text-xs text-white/40">©</span>
+                <span className="text-s text-white/64 -mt-2.5">©</span>
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">

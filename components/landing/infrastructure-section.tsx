@@ -72,7 +72,7 @@ export function InfrastructureSection() {
               <p className={`mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg transition-all duration-1000 delay-100 ${
                 isVisible ? "opacity-100" : "opacity-0"
               }`}>
-                Conxa runs on global, secure infrastructure with 99.99% uptime.
+                CONXA runs on global, secure infrastructure with 99.99% uptime.
                 Real-time sync across all your channels and data sources.
               </p>
             </div>
