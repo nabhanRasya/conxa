@@ -116,7 +116,7 @@ export function FooterSection() {
             <div className="col-span-2">
               <a href="#" className="inline-flex items-center gap-0.5 mb-6">
                 <span className="text-2xl font-display text-white">CONXA</span>
-                <span className="text-s text-white/64 -mt-2.5">©</span>
+                <span className="text-s text-white/64 -mt-2">©</span>
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
