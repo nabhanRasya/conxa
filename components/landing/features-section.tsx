@@ -131,15 +131,29 @@ function ParticleVisualization() {
 export function FeaturesSection() {
   const [isVisible, setIsVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
 
   // Auto-cycle features every 4 seconds
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % features.length);
+      setIsFading(true);
+      setTimeout(() => {
+        setActiveIndex((prev) => (prev + 1) % features.length);
+        setIsFading(false);
+      }, 300);
     }, 4000);
     return () => clearInterval(interval);
   }, []);
+
+  const handleFeatureChange = (index: number) => {
+    if (index === activeIndex) return;
+    setIsFading(true);
+    setTimeout(() => {
+      setActiveIndex(index);
+      setIsFading(false);
+    }, 300);
+  };
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -199,8 +213,9 @@ export function FeaturesSection() {
             <ParticleVisualization />
             <div className="relative z-10">
               <div
-                key={feature.number}
-                className="transition-all duration-700 ease-in-out"
+                className={`transition-all duration-500 ease-in-out ${
+                  isFading ? "opacity-0 translate-y-4" : "opacity-100 translate-y-0"
+                }`}
               >
                 <span className="font-mono text-sm text-muted-foreground">{feature.number}</span>
                 <h3 className="text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">
@@ -236,7 +251,7 @@ export function FeaturesSection() {
           {features.map((f, i) => (
             <button
               key={f.number}
-              onClick={() => setActiveIndex(i)}
+              onClick={() => handleFeatureChange(i)}
               className={`w-2 h-2 rounded-full transition-all duration-500 ${
                 i === activeIndex ? "bg-foreground w-6" : "bg-foreground/30 hover:bg-foreground/60"
               }`}
