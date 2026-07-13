@@ -207,7 +207,7 @@ export function HeroSection() {
           {[
             { value: "99.99%", label: "platform availability" },
             { value: "<340ms", label: "avg query response p99" },
-            { value: "18+", label: "integrations ready" },
+            { value: "24/7", label: "AI support" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col gap-2">
               <span className="text-3xl lg:text-4xl font-display text-white">{stat.value}</span>
