@@ -2,16 +2,16 @@
 
 import { useEffect, useState, useRef } from "react";
 
-const regions = [
-  { name: "Multi-region deployed", nodes: 12, status: "operational" },
-  { name: "99.99% uptime", nodes: 8, status: "operational" },
-  { name: "Real-time sync", nodes: 6, status: "operational" },
-  { name: "ISO 27001 certified", nodes: 3, status: "operational" },
+const capabilities = [
+  { name: "Hybrid RAG Search", detail: "Semantic + keyword retrieval", status: "ready" },
+  { name: "Automatic Citations", detail: "Source-backed responses", status: "ready" },
+  { name: "Omnichannel AI", detail: "WhatsApp • Teams • Slack", status: "ready" },
+  { name: "Enterprise Security", detail: "RBAC • Audit Logs • Encryption", status: "ready" },
 ];
 
 export function InfrastructureSection() {
   const [isVisible, setIsVisible] = useState(false);
-  const [activeRegion, setActiveRegion] = useState(0);
+  const [activeCapability, setActiveCapability] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export function InfrastructureSection() {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setActiveRegion((prev) => (prev + 1) % regions.length);
+      setActiveCapability((prev) => (prev + 1) % capabilities.length);
     }, 3000);
     return () => clearInterval(interval);
   }, []);
@@ -44,7 +44,7 @@ export function InfrastructureSection() {
             isVisible ? "opacity-100" : "opacity-0"
           }`}>
             <span className="w-12 h-px bg-foreground/20" />
-            Global reliability
+            Enterprise AI Platform
           </span>
           
           <div className="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-16 items-stretch">
@@ -54,7 +54,7 @@ export function InfrastructureSection() {
             }`}>
               <img
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/world-3i68QNWJwmO7W19ztZWbevAwJQHzYL.png"
-                alt="Global network sphere"
+                alt="AI knowledge network"
                 className="w-full h-full object-contain object-center"
               />
             </div>
@@ -66,14 +66,15 @@ export function InfrastructureSection() {
               }`}>
                 Enterprise
                 <br />
-                <span className="text-muted-foreground">reliable.</span>
+                <span className="text-muted-foreground">ready.</span>
               </h2>
 
               <p className={`mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg transition-all duration-1000 delay-100 ${
                 isVisible ? "opacity-100" : "opacity-0"
               }`}>
-                CONXA runs on global, secure infrastructure with 99.99% uptime.
-                Real-time sync across all your channels and data sources.
+                CONXA unifies your documents, internal knowledge, and customer
+                conversations into one AI platform. Deliver accurate,
+                source-backed answers across every communication channel.
               </p>
             </div>
           </div>
@@ -144,11 +145,12 @@ export function InfrastructureSection() {
             
             <div className="relative z-10">
               <div className="flex items-baseline gap-2 mb-4">
-                <span className="text-8xl lg:text-[10rem] font-display leading-none">29</span>
-                <span className="text-2xl text-muted-foreground">regions</span>
+                <span className="text-8xl lg:text-[10rem] font-display leading-none">One</span>
+                <span className="text-2xl text-muted-foreground">knowledge base</span>
               </div>
               <p className="text-muted-foreground max-w-md">
-                CONXA nodes distributed globally for maximum redundancy and minimum latency.
+                Connect PDFs, Notion, SharePoint, Google Drive, and websites into
+                a single AI knowledge source.
               </p>
             </div>
           </div>
@@ -159,41 +161,41 @@ export function InfrastructureSection() {
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
               <span className="text-5xl lg:text-6xl font-display">99.99%</span>
-              <span className="block text-sm text-muted-foreground mt-2">Uptime SLA</span>
+              <span className="block text-sm text-muted-foreground mt-2">Platform availability</span>
             </div>
             
             <div className={`p-8 border border-foreground/10 bg-foreground/[0.02] transition-all duration-700 delay-200 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              <span className="text-5xl lg:text-6xl font-display">&lt;50ms</span>
-              <span className="block text-sm text-muted-foreground mt-2">Global latency</span>
+              <span className="text-5xl lg:text-6xl font-display">&lt;340ms</span>
+              <span className="block text-sm text-muted-foreground mt-2">Average AI response</span>
             </div>
           </div>
         </div>
 
-        {/* Region list */}
+        {/* Capabilities list */}
         <div className={`mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4 transition-all duration-1000 delay-300 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
-          {regions.map((region, index) => (
+          {capabilities.map((capability, index) => (
             <div
-              key={region.name}
+              key={capability.name}
               className={`p-6 border transition-all duration-300 cursor-default ${
-                activeRegion === index 
+                activeCapability === index 
                   ? "border-foreground/30 bg-foreground/[0.04]" 
                   : "border-foreground/10"
               }`}
             >
               <div className="flex items-center gap-2 mb-3">
                 <span className={`w-2 h-2 rounded-full transition-colors ${
-                  activeRegion === index ? "bg-[#eca8d6]" : "bg-foreground/20"
+                  activeCapability === index ? "bg-[#eca8d6]" : "bg-foreground/20"
                 }`} />
                 <span className="text-xs font-mono text-muted-foreground uppercase tracking-wider">
-                  {region.status}
+                  {capability.status}
                 </span>
               </div>
-              <span className="font-medium block mb-1">{region.name}</span>
-              <span className="text-sm text-muted-foreground">{region.nodes} nodes</span>
+              <span className="font-medium block mb-1">{capability.name}</span>
+              <span className="text-sm text-muted-foreground">{capability.detail}</span>
             </div>
           ))}
         </div>

@@ -3,26 +3,26 @@
 import { useEffect, useState, useRef } from "react";
 
 const metrics = [
-  { 
-    value: 2847392, 
-    suffix: "", 
+  {
+    value: 99,
     prefix: "",
-    label: "Queries answered today",
-    sublabel: "across all knowledge bases",
+    suffix: ".99%",
+    label: "Platform Availability",
+    sublabel: "Enterprise SLA",
   },
-  { 
-    value: 99, 
-    suffix: ".99%", 
-    prefix: "",
-    label: "Platform availability",
-    sublabel: "99.99% uptime guarantee",
-  },
-  { 
-    value: 340, 
-    suffix: "ms", 
+  {
+    value: 340,
     prefix: "<",
-    label: "Average query response",
-    sublabel: "p99 latency",
+    suffix: "ms",
+    label: "Average AI Response",
+    sublabel: "Across Connected Channels",
+  },
+  {
+    value: 24,
+    prefix: "",
+    suffix: "/7",
+    label: "AI Availability",
+    sublabel: "Always Ready to Respond",
   },
 ];
 
@@ -249,7 +249,7 @@ export function MetricsSection() {
             <div className="flex items-center gap-4 mb-6">
               <span className="flex items-center gap-2 px-3 py-1 bg-[#eca8d6]/10 text-[#eca8d6] text-xs font-mono">
                 <span className="w-2 h-2 rounded-full bg-[#eca8d6] animate-pulse" />
-                LIVE
+                OPERATIONAL
               </span>
               <span className="text-sm font-mono text-muted-foreground">
                 {time ? `${time.toLocaleTimeString("en-GB")} UTC` : ""}
@@ -259,9 +259,9 @@ export function MetricsSection() {
             <h2 className={`text-6xl md:text-7xl lg:text-[140px] font-display tracking-tight leading-[0.95] transition-all duration-1000 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}>
-              Real-time
+              AI
               <br />
-              <span className="text-muted-foreground">performance metrics.</span>
+              <span className="text-muted-foreground">at scale.</span>
             </h2>
           </div>
         </div>
@@ -328,11 +328,14 @@ export function MetricsSection() {
         <div className={`mt-16 pt-8 border-t border-foreground/10 flex flex-wrap items-center gap-x-12 gap-y-4 text-sm font-mono text-muted-foreground transition-all duration-1000 delay-500 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}>
-          <span>WhatsApp Business Connected</span>
-<span>Microsoft Teams Integrated</span>
-<span>Slack Workspace Ready</span>
-<span>One AI. Every Channel.</span>
-          <span className="text-foreground">+Real-time Sync</span>
+          <span>One Knowledge Base</span>
+          <span>Multi-channel AI</span>
+          <span>Source-backed Responses</span>
+          <span>Human Handoff</span>
+          <span>RBAC</span>
+          <span>Audit Logs</span>
+          <span>Hybrid Search</span>
+          <span className="text-foreground">Enterprise Ready</span>
         </div>
       </div>
     </section>
